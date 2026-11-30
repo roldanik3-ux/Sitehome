@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Интерактивная карта — Слободской</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #f0f2f5;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .map-container {
+            position: relative;
+            width: 900px;
+            max-width: 100%;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .map-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Области-маркеры */
+        .hotspot {
+            position: absolute;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        /* Пульсирующий маркер */
+        .hotspot::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 0.6;
+            }
+            70% {
+                transform: translate(-50%, -50%) scale(2);
+                opacity: 0;
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 0;
+            }
+        }
+
+        .hotspot:hover {
+            transform: scale(1.3);
+            z-index: 20;
+        }
+
+        /* Цвета маркеров по типу объекта */
+        .hotspot.landmark {
+            background-color: #e74c3c;
+            border: 2px solid #fff;
+        }
+        .hotspot.landmark::before {
+            background-color: #e74c3c;
+        }
+
+        .hotspot.church {
+            background-color: #f39c12;
+            border: 2px solid #fff;
+        }
+        .hotspot.church::before {
+            background-color: #f39c12;
+        }
+
+        .hotspot.monument {
+            background-color: #2ecc71;
+            border: 2px solid #fff;
+        }
+        .hotspot.monument::before {
+            background-color: #2ecc71;
+        }
+
+        .hotspot.police {
+            background-color: #3498db;
+            border: 2px solid #fff;
+        }
+        .hotspot.police::before {
+            background-color: #3498db;
+        }
+
+        .hotspot.river {
+            background-color: #1abc9c;
+            border: 2px solid #fff;
+        }
+        .hotspot.river::before {
+            background-color: #1abc9c;
+        }
+
+        .hotspot.park {
+            background-color: #27ae60;
+            border: 2px solid #fff;
+        }
+        .hotspot.park::before {
+            background-color: #27ae60;
+        }
+
+        /* Всплывающая подсказка */
+        .tooltip {
+            position: absolute;
+            bottom: calc(100% + 12px);
+            left: 50%;
+            transform: translateX(-50%) translateY(10px);
+            background: rgba(30, 30, 30, 0.95);
+            color: #fff;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            pointer-events: none;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .tooltip::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 6px solid transparent;
+            border-top-color: rgba(30, 30, 30, 0.95);
+        }
+
+        .tooltip .name {
+            font-weight: 700;
+            font-size: 15px;
+            margin-bottom: 3px;
+        }
+
+        .tooltip .desc {
+            font-size: 12px;
+            color: #ccc;
+        }
+
+        .hotspot:hover .tooltip {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* Легенда */
+        .legend {
+            position: absolute;
+            bottom: 15px;
+            right: 15px;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(6px);
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-size: 12px;
+            z-index: 30;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .legend-title {
+            font-weight: 700;
+            margin-bottom: 6px;
+            font-size: 13px;
+            color: #333;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 4px;
+            color: #555;
+        }
+
+        .legend-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 600px) {
+            .map-container {
+                width: 100%;
+            }
+            .legend {
+                font-size: 10px;
+                padding: 8px 10px;
+            }
+            .tooltip {
+                font-size: 12px;
+                padding: 8px 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="map-container" id="mapContainer">
+
+    <img src="imageMap.png" alt="Карта района Ротонды, г. Слободской">
+
+    <div class="hotspot landmark" style="top: 4%; left: 33%; width: 22px; height: 22px;">
+        <div class="tooltip">
+            <div class="name">🏛️ Ротонда</div>
+            <div class="desc">Достопримечательность · Вид на реку Вятку и закаты</div>
+        </div>
+    </div>
+    <div class="hotspot monument" style="top: 28%; left: 18%; width: 20px; height: 20px;">
+        <div class="tooltip">
+            <div class="name">⚔️ Монумент «Труженикам тыла Великой Отечественной...»</div>
+            <div class="desc">Памятник труженикам тыла ВОВ</div>
+        </div>
+    </div>
+    <div class="hotspot church" style="top: 44%; left: 12%; width: 22px; height: 22px;">
+        <div class="tooltip">
+            <div class="name">⛪ Екатерининский собор</div>
+            <div class="desc">Православный храм · Памятник архитектуры</div>
+        </div>
+    </div>
+
+    <div class="hotspot police" style="top: 62%; left: 22%; width: 20px; height: 20px;">
+        <div class="tooltip">
+            <div class="name">🚔 Полиция</div>
+            <div class="desc">Отделение полиции</div>
+        </div>
+    </div>
+
+    <div class="hotspot river" style="top: 35%; left: 82%; width: 20px; height: 20px;">
+        <div class="tooltip">
+            <div class="name">🌊 р. Спировка</div>
+            <div class="desc">Река, приток Вятки</div>
+        </div>
+    </div>
+
+    <div class="hotspot park" style="top: 22%; left: 50%; width: 18px; height: 18px;">
+        <div class="tooltip">
+            <div class="name">🌳 Александровский сад</div>
+            <div class="desc">Городской парк у набережной</div>
+        </div>
+    </div>
+
+    <div class="hotspot" style="top: 78%; left: 45%; width: 16px; height: 16px; background-color:#9b59b6; border:2px solid #fff;">
+        <div class="tooltip">
+            <div class="name">🏘️ Жилая застройка</div>
+            <div class="desc">ул. Екатерининская, дома №27–64</div>
+        </div>
+    </div>
+
+    <div class="legend">
+        <div class="legend-title">Легенда</div>
+        <div class="legend-item"><span class="legend-dot" style="background:#e74c3c;"></span> Достопримечательность</div>
+        <div class="legend-item"><span class="legend-dot" style="background:#f39c12;"></span> Храм / Собор</div>
+        <div class="legend-item"><span class="legend-dot" style="background:#2ecc71;"></span> Монумент</div>
+        <div class="legend-item"><span class="legend-dot" style="background:#3498db;"></span> Полиция</div>
+        <div class="legend-item"><span class="legend-dot" style="background:#1abc9c;"></span> Река</div>
+        <div class="legend-item"><span class="legend-dot" style="background:#27ae60;"></span> Парк</div>
+    </div>
+</div>
+
+<script>
+
+    const container = document.getElementById('mapContainer');
+    const hotspots = container.querySelectorAll('.hotspot');
+
+    function adjustMarkers() {
+        const img = container.querySelector('img');
+        if (!img) return;
+
+    }
+
+    window.addEventListener('resize', adjustMarkers);
+    adjustMarkers();
+</script>
+<script src="menu.js"></script>
+</body>
+</html>

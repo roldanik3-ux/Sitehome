@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Заказ</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        input { display: block; margin-bottom: 8px; padding: 4px; width: 200px; }
+        table { border-collapse: collapse; margin-top: 15px; width: 100%; max-width: 600px; }
+        th, td { border: 1px solid #ccc; padding: 6px; text-align: left; }
+        .total { margin-top: 10px; font-weight: bold; font-size: 1.1em; }
+    </style>
+</head>
+<body>
+    <h3>Форма заказа</h3>
+    <form id="orderForm">
+        <input type="text" id="buyer" placeholder="Покупатель" required>
+        <input type="date" id="date" required>
+        <input type="text" id="product" placeholder="Товар" required>
+        <input type="number" id="price" placeholder="Цена" min="0" step="0.01" required>
+        <input type="number" id="qty" placeholder="Кол-во" min="1" value="1" required>
+        <button type="submit">Добавить</button>
+    </form>
+
+    <table id="table">
+        <thead><tr>
+            <th>Покупатель</th><th>Дата</th><th>Товар</th><th>Цена</th><th>Кол-во</th><th>Сумма</th>
+        </tr></thead>
+        <tbody></tbody>
+    </table>
+
+    <div class="total">Итого: <span id="totalSum">0.00</span> руб.</div>
+
+    <script>
+        document.getElementById('date').valueAsDate = new Date();
+        let total = 0;
+
+        document.getElementById('orderForm').onsubmit = function(e) {
+            e.preventDefault();
+            
+            const buyer = document.getElementById('buyer').value;
+            const date = document.getElementById('date').value;
+            const product = document.getElementById('product').value;
+            const price = +document.getElementById('price').value;
+            const qty = +document.getElementById('qty').value;
+            const sum = price * qty;
+            
+            total += sum;
+            
+            document.querySelector('#table tbody').innerHTML += 
+                `<tr><td>${buyer}</td><td>${date}</td><td>${product}</td><td>${price.toFixed(2)}</td><td>${qty}</td><td>${sum.toFixed(2)}</td></tr>`;
+            
+            document.getElementById('totalSum').textContent = total.toFixed(2);
+            
+            document.getElementById('product').value = '';
+            document.getElementById('price').value = '';
+            document.getElementById('qty').value = '1';
+            document.getElementById('product').focus();
+        };
+    </script>
+</body>
+</html>

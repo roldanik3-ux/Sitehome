@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Танцующий Лего Человечек</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+        }
+
+        .lego-dancer {
+            position: relative;
+            width: 200px;
+            height: 400px;
+            animation: bounce 0.8s ease-in-out infinite;
+        }
+
+        /* Голова */
+        .head {
+            width: 80px;
+            height: 80px;
+            background: #FFD700;
+            border-radius: 15px;
+            margin: 0 auto;
+            position: relative;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            animation: headBob 0.8s ease-in-out infinite;
+        }
+
+        /* Лицо */
+        .face {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 40px;
+        }
+
+        .eye {
+            width: 12px;
+            height: 12px;
+            background: #000;
+            border-radius: 50%;
+            position: absolute;
+            top: 5px;
+        }
+
+        .eye.left {
+            left: 10px;
+        }
+
+        .eye.right {
+            right: 10px;
+        }
+
+        .smile {
+            width: 30px;
+            height: 15px;
+            border-bottom: 4px solid #000;
+            border-radius: 0 0 30px 30px;
+            position: absolute;
+            bottom: 5px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Тело */
+        .body {
+            width: 100px;
+            height: 120px;
+            background: #E74C3C;
+            margin: 10px auto;
+            border-radius: 10px;
+            position: relative;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            animation: bodySwing 0.8s ease-in-out infinite;
+        }
+
+        /* Руки */
+        .arm {
+            width: 20px;
+            height: 80px;
+            background: #E74C3C;
+            position: absolute;
+            top: 10px;
+            border-radius: 10px;
+            transform-origin: top center;
+        }
+
+        .arm.left {
+            left: -25px;
+            animation: armSwingLeft 0.8s ease-in-out infinite;
+        }
+
+        .arm.right {
+            right: -25px;
+            animation: armSwingRight 0.8s ease-in-out infinite;
+        }
+
+        /* Кисти рук */
+        .hand {
+            width: 25px;
+            height: 25px;
+            background: #FFD700;
+            border-radius: 50%;
+            position: absolute;
+            bottom: -12px;
+            left: -2.5px;
+        }
+
+        /* Ноги */
+        .legs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .leg {
+            width: 35px;
+            height: 90px;
+            background: #3498DB;
+            border-radius: 8px;
+            position: relative;
+            transform-origin: top center;
+        }
+
+        .leg.left {
+            animation: legDanceLeft 0.8s ease-in-out infinite;
+        }
+
+        .leg.right {
+            animation: legDanceRight 0.8s ease-in-out infinite;
+        }
+
+        /* Ступни */
+        .foot {
+            width: 45px;
+            height: 20px;
+            background: #2C3E50;
+            border-radius: 8px;
+            position: absolute;
+            bottom: -10px;
+            left: -5px;
+        }
+
+        /* Анимации */
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        @keyframes headBob {
+            0%, 100% {
+                transform: rotate(-5deg);
+            }
+            50% {
+                transform: rotate(5deg);
+            }
+        }
+
+        @keyframes bodySwing {
+            0%, 100% {
+                transform: rotate(-3deg);
+            }
+            50% {
+                transform: rotate(3deg);
+            }
+        }
+
+        @keyframes armSwingLeft {
+            0%, 100% {
+                transform: rotate(-30deg);
+            }
+            50% {
+                transform: rotate(45deg);
+            }
+        }
+
+        @keyframes armSwingRight {
+            0%, 100% {
+                transform: rotate(30deg);
+            }
+            50% {
+                transform: rotate(-45deg);
+            }
+        }
+
+        @keyframes legDanceLeft {
+            0%, 100% {
+                transform: rotate(-15deg);
+            }
+            50% {
+                transform: rotate(15deg);
+            }
+        }
+
+        @keyframes legDanceRight {
+            0%, 100% {
+                transform: rotate(15deg);
+            }
+            50% {
+                transform: rotate(-15deg);
+            }
+        }
+
+        /* Тень под персонажем */
+        .shadow {
+            width: 120px;
+            height: 20px;
+            background: rgba(0,0,0,0.2);
+            border-radius: 50%;
+            margin: 20px auto 0;
+            animation: shadowScale 0.8s ease-in-out infinite;
+        }
+
+        @keyframes shadowScale {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 0.3;
+            }
+            50% {
+                transform: scale(0.8);
+                opacity: 0.2;
+            }
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <h1>🎵 Танцующий Лего Человечек 🎵</h1>
+        <div class="lego-dancer">
+            <!-- Голова -->
+            <div class="head">
+                <div class="face">
+                    <div class="eye left"></div>
+                    <div class="eye right"></div>
+                    <div class="smile"></div>
+                </div>
+            </div>
+            
+            <!-- Тело с руками -->
+            <div class="body">
+                <div class="arm left">
+                    <div class="hand"></div>
+                </div>
+                <div class="arm right">
+                    <div class="hand"></div>
+                </div>
+            </div>
+            
+            <!-- Ноги -->
+            <div class="legs">
+                <div class="leg left">
+                    <div class="foot"></div>
+                </div>
+                <div class="leg right">
+                    <div class="foot"></div>
+                </div>
+            </div>
+            
+            <!-- Тень -->
+            <div class="shadow"></div>
+        </div>
+    </div>
+	<script src="menu.js"></script>
+</body>
+</html>
