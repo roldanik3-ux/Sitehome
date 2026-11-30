@@ -2,80 +2,67 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
+    <title>Навигация по картинке</title>
     <style>
         body {
             font-family: Arial, sans-serif;
-            margin: 20px;
-            line-height: 1.6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f4f4f4;
         }
-        header {
-            background: #f0f0f0;
-            padding: 20px;
-            text-align: center;
-        }
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-        }
-        form {
-            margin-top: 20px;
-        }
-        input[type="text"],
-        textarea {
-            width: 100%;
-            padding: 10px;
-            margin: 5px 0;
-        }
-        button {
-            padding: 10px 15px;
-            background: #007bff;
-            color: white;
-            border: none;
-            cursor: pointer;
-        }
-        button:hover {
-            background: #0056b3;
+
+        /* Стили для самой картинки */
+        .nav-image {
+            width: 300px; /* Задаем размер прямоугольника */
+            height: auto; /* Высота подстроится автоматически */
+            border: 2px solid #333; /* Рамка вокруг всей картинки (опционально) */
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            cursor: pointer; /* Курсор превращается в "руку" при наведении */
         }
     </style>
-  <body>
-    <HTML>
-<TITLE>Изображения-карты</TITLE>
-<BODY>
-<IMG src="Безымянный.gif" usemap="#map1">
-<p></p>
-<IMG src="Снимок.gif" usemap="#map2">
-<MAP name=map1>
-<!-- Левый треугольник-->
-<AREA
-coords="50,60,10"
-shape=circle
-href='index.html'
-alt="Главная"
-title="Главная">
-<!-- Верхний треугольник-->
-<AREA
-coords="300,150,100"
-shape=circle
+</head>
+<body>
 
-href='Игры которыми увлекаюсь.html'
-alt="Игры которыми увлекаюсь"
-title="Игры которыми увлекаюсь">
-<!-- Правый треугольник-->
-  <AREA
-coords="180,60,10"
-shape=circle
-href='Опрос.html'
-alt="Опрос"
-title="Опрос">
-<!-- Нижний треугольник-->
-<AREA
-coords="100,100,10"
-shape=circle
-href='Спорт.html'
-alt="Спорт"
-title="Спорт">
-</MAP>
-<MAP name=map2>
+    <!-- 
+      usemap="#navMap" связывает картинку с картой координат ниже 
+      src="rectangle.png" - замените на точное имя вашего файла с картинкой
+    -->
+    <img src="rectangle.png" alt="Меню навигации" class="nav-image" usemap="#navMap">
+
+    <!-- Карта невидимых кнопок -->
+    <map name="navMap">
+        
+        <!-- ВЕРХНИЙ ТРЕУГОЛЬНИК (Красный) -->
+        <!-- Координаты: Левый верхний угол -> Правый верхний угол -> Центр -->
+        <area shape="poly" coords="0,0 300,0 150,90" 
+              href="Игры которыми увлекаюсь.html" 
+              alt="Игры" title="Перейти к играм">
+
+        <!-- ПРАВЫЙ ТРЕУГОЛЬНИК (Синий/Фиолетовый) -->
+        <!-- Координаты: Правый верхний -> Правый нижний -> Центр -->
+        <area shape="poly" coords="300,0 300,180 150,90" 
+              href="Svetofor.html" 
+              alt="Светофор" title="Перейти к светофору">
+
+        <!-- НИЖНИЙ ТРЕУГОЛЬНИК (Желтый) -->
+        <!-- Координаты: Правый нижний -> Левый нижний -> Центр -->
+        <area shape="poly" coords="300,180 0,180 150,90" 
+              href="Техническая литература.html" 
+              alt="Литература" title="Перейти к литературе">
+
+        <!-- ЛЕВЫЙ ТРЕУГОЛЬНИК (Голубой) -->
+        <!-- Координаты: Левый нижний -> Левый верхний -> Центр -->
+        <area shape="poly" coords="0,180 0,0 150,90" 
+              href="Спорт.html" 
+              alt="Спорт" title="Перейти к спорту">
+
+    </map>
+
+</body>
+</html>
 
 </MAP>
   </body>
