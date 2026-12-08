@@ -2,85 +2,229 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Увеличиваем рисунки</title>
 <style>
-.bas {position: relative; width: 1000px; margin: auto;}
-.im {position: absolute; width: 300px;
- border: 1px solid #000000; z-index: 1;}
-#i1 {left: 10px; top: 10px;}
-#i2 {left: 322px; top: 10px;}
-#i3 {left: 634px; top: 10px;}
-#i4 {left: 10px; top: 200px;}
-#i5 {left: 322px; top: 200px;}
-#i6 {left: 634px; top: 200px;}
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    display: flex;
+    min-height: 100vh;
+    background: #f5f7fb;
+    color: #222;
+  }
+
+  /* ===== Боковое меню ===== */
+  .sidebar {
+    width: 260px;
+    background: #4a76c4;
+    color: #fff;
+    padding: 24px 16px;
+    position: fixed;
+    height: 100vh;
+    overflow-y: auto;
+    box-shadow: 2px 0 12px rgba(0, 0, 0, 0.08);
+    z-index: 10;
+  }
+  .sidebar h2 {
+    color: #fff;
+    margin: 0 0 20px;
+    font-size: 1.2em;
+    font-weight: 600;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.25);
+    padding-bottom: 12px;
+  }
+  .sidebar a {
+    display: block;
+    padding: 12px 14px;
+    color: #fff;
+    text-decoration: none;
+    margin-bottom: 4px;
+    border-radius: 8px;
+    font-size: 0.95em;
+    transition: background 0.25s ease, transform 0.15s ease;
+  }
+  .sidebar a:hover,
+  .sidebar a:focus-visible {
+    background: rgba(255, 255, 255, 0.18);
+    transform: translateX(3px);
+    outline: none;
+  }
+  .sidebar a.active {
+    background: rgba(255, 255, 255, 0.28);
+    font-weight: 600;
+    transform: none;
+  }
+
+  /* ===== Основная область ===== */
+  .page {
+    margin-left: 260px;
+    padding: 24px;
+    flex: 1;
+  }
+
+  /* Галерея — Grid, картинки в естественных пропорциях */
+  .bas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    max-width: 1000px;
+    margin: 0 auto 16px;
+  }
+  .im {
+    width: 100%;
+    height: auto;
+    display: block;
+    border: 1px solid #000;
+    background: #fff;
+    cursor: pointer;
+    transition: opacity 0.4s ease;
+  }
+  .im.hidden { opacity: 0; pointer-events: none; }
+
+  /* Оверлей увеличенной картинки */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.78);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 999;
+    cursor: zoom-out;
+  }
+  .overlay.active { display: flex; }
+  .overlay img {
+    max-width: 90vw;
+    max-height: 90vh;
+    border: 2px solid #fff;
+    background: #fff;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.55);
+    animation: zoomIn 0.3s ease;
+  }
+  @keyframes zoomIn {
+    from { transform: scale(0.75); opacity: 0; }
+    to   { transform: scale(1);    opacity: 1; }
+  }
+
+  /* Кнопки внизу */
+  .nav-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+  }
+  .nav-buttons button {
+    padding: 10px 16px;
+    background: #4a76c4;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.95em;
+    transition: background 0.2s;
+  }
+  .nav-buttons button:hover { background: #3a66b4; }
+
+  /* ===== Адаптивность ===== */
+  @media (max-width: 768px) {
+    body { flex-direction: column; }
+    .sidebar {
+      position: static;
+      width: 100%;
+      height: auto;
+      padding: 16px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+    .sidebar h2 { display: none; }
+    .sidebar a {
+      display: inline-block;
+      margin: 2px 4px 2px 0;
+      padding: 8px 12px;
+      font-size: 0.88em;
+    }
+    .sidebar a:hover { transform: none; }
+    .page { margin-left: 0; padding: 16px; }
+    .bas { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 480px) {
+    .bas { grid-template-columns: 1fr; }
+  }
 </style>
-<script>
-let y=1;
-let w=0;
-let h=0;
-addEventListener("click", (ev)=>
-{
-let e=ev.target;
-if(e.tagName=="IMG")
- {
- let t=document.getElementById(e.id).style;
- if(y==1)
- { let d=document.getElementById(e.id);
- w=d.offsetLeft;
- h=d.offsetTop;
- y=2;
- for(let i=1; i<7; i++)
- {
- let b="i"+i;
- if(e.id!=b)
- {
- let p=document.getElementById(b).style;
- p.transition="opacity 1s";
- p.opacity=0;
- }
- }
- t.zIndex=2;
- t.transition="width 1s, left 1s, top 1s";
- t.width=600+"px";
- t.left=200+"px";
- t.top=100+"px";
- }
- else
- {
- y=1;
- for(let i=1; i<7; i++)
- {
- let b="i"+i;
- let p=document.getElementById(b).style;
- p.transition="opacity 2s";
- p.opacity=1;
- }
- t.transition="width 1s, left 1s, top 1s";
- t.width=300+"px";
- t.left=w+"px";
- t.top=h+"px";
- t.zIndex=1;
- }
- }
-});
-</script>
 </head>
 <body>
-<div class="bas">
-<img id="i1" class="im" src="p1.png" alt="Фото">
-<img id="i2" class="im" src="p2.png" alt="Фото">
-<img id="i3" class="im" src="p3.png" alt="Фото">
-<img id="i4" class="im" src="p4.png" alt="Фото">
-<img id="i5" class="im" src="p5.png" alt="Фото">
-<img id="i6" class="im" src="p6.png" alt="Фото">
 
-    <script src="script.js"></script>
- <p></p>
-     <button onclick="document.location='Игры которыми увлекаюсь.html'">Мои любимые игры</button>
-    <button onclick="document.location='Техническая литература.html'">Техническая литература</button>
-    <button onclick="document.location='Спорт.html'">Любимый спорт</button>
-    <button onclick="document.location='Опрос.html'">Опрос</button>
-     <button onclick="document.location='Прямоугольник.html'">Прямоугольник</button>
-    <button onclick="document.location='6.1.Выбор картинки.html'">6.1.Выбор картинки</button>
+  <nav class="sidebar" id="sidebar" aria-label="Основная навигация"></nav>
+
+  <main class="page">
+    <div class="bas">
+      <img id="i1" class="im" src="p1.png" alt="Фото 1">
+      <img id="i2" class="im" src="p2.png" alt="Фото 2">
+      <img id="i3" class="im" src="p3.png" alt="Фото 3">
+      <img id="i4" class="im" src="p4.png" alt="Фото 4">
+      <img id="i5" class="im" src="p5.png" alt="Фото 5">
+      <img id="i6" class="im" src="p6.png" alt="Фото 6">
+    </div>
+
+    <div class="nav-buttons">
+      <button onclick="document.location='Игры которыми увлекаюсь.html'">Мои любимые игры</button>
+      <button onclick="document.location='Техническая литература.html'">Техническая литература</button>
+      <button onclick="document.location='Спорт.html'">Любимый спорт</button>
+      <button onclick="document.location='Опрос.html'">Опрос</button>
+      <button onclick="document.location='Прямоугольник.html'">Прямоугольник</button>
+      <button onclick="document.location='6.1.Выбор картинки.html'">6.1.Выбор картинки</button>
+    </div>
+  </main>
+
+  <!-- Оверлей для увеличенной картинки -->
+  <div class="overlay" id="overlay">
+    <img id="overlayImg" src="" alt="">
+  </div>
+
+  <script>
+    const overlay = document.getElementById("overlay");
+    const overlayImg = document.getElementById("overlayImg");
+    let zoomedImg = null;
+
+   
+    document.querySelector(".bas").addEventListener("click", (ev) => {
+      const e = ev.target;
+      if (e.tagName === "IMG" && e.classList.contains("im")) openZoom(e);
+    });
+
+    
+    overlay.addEventListener("click", closeZoom);
+
+    
+    addEventListener("keydown", (ev) => {
+      if (ev.key === "Escape" && zoomedImg) closeZoom();
+    });
+
+    function openZoom(img) {
+      zoomedImg = img;
+      overlayImg.src = img.src;
+      overlayImg.alt = img.alt;
+      overlay.classList.add("active");
+    
+      document.querySelectorAll(".im").forEach(other => {
+        if (other !== img) other.classList.add("hidden");
+      });
+    }
+
+    function closeZoom() {
+      if (!zoomedImg) return;
+      overlay.classList.remove("active");
+      overlayImg.src = "";
+      document.querySelectorAll(".im").forEach(other => {
+        other.classList.remove("hidden");
+      });
+      zoomedImg = null;
+    }
+  </script>
+
+  
+  <script src="menu.js"></script>
 </body>
 </html>

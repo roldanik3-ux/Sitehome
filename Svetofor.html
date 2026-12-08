@@ -2,14 +2,19 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Светофоры</title>
     <style>
+        * { box-sizing: border-box; }
+
         body {
-            display: flex;
-            justify-content: space-around;
-            padding: 50px;
             font-family: Arial, sans-serif;
+            margin: 0;
+            display: flex;
+            min-height: 100vh;
+            background: #f5f7fb;
         }
+
         .traffic-light {
             border: 3px solid black;
             padding: 10px;
@@ -30,40 +35,120 @@
             margin-top: 20px;
             padding: 10px 20px;
             font-size: 16px;
+            cursor: pointer;
+        }
+
+        .sidebar {
+            width: 260px;
+            background: #4a76c4;
+            color: white;
+            padding: 24px 16px;
+            position: fixed;
+            height: 100vh;
+            top: 0;
+            left: 0;
+            overflow-y: auto;
+            box-shadow: 2px 0 12px rgba(0, 0, 0, 0.08);
+            z-index: 10;
+        }
+        .sidebar h2 {
+            color: white;
+            margin: 0 0 20px;
+            font-size: 1.2em;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.25);
+            padding-bottom: 12px;
+        }
+        .sidebar a {
+            display: block;
+            padding: 12px 14px;
+            color: white;
+            text-decoration: none;
+            margin-bottom: 4px;
+            border-radius: 8px;
+            font-size: 0.95em;
+            transition: background 0.25s ease, transform 0.15s ease;
+        }
+        .sidebar a:hover,
+        .sidebar a:focus-visible {
+            background: rgba(255, 255, 255, 0.18);
+            transform: translateX(3px);
+            outline: none;
+        }
+        .sidebar a.active {
+            background: rgba(255, 255, 255, 0.28);
+            font-weight: 600;
+            transform: none;
+        }
+
+        .page {
+            margin-left: 260px;
+            flex: 1;
+            padding: 50px;
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-start;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+            }
+            .sidebar {
+                position: static;
+                width: 100%;
+                height: auto;
+                padding: 16px;
+            }
+            .sidebar h2 { display: none; }
+            .sidebar a {
+                display: inline-block;
+                margin: 2px 4px 2px 0;
+                padding: 8px 12px;
+                font-size: 0.88em;
+            }
+            .sidebar a:hover { transform: none; }
+            .page {
+                margin-left: 0;
+                padding: 20px;
+                flex-direction: column;
+                align-items: center;
+                gap: 30px;
+            }
         }
     </style>
 </head>
 <body>
-    <!-- Автоматический светофор -->
-    <div>
-        <h3>Автоматический</h3>
-        <div class="traffic-light">
-            <div class="light red" id="a1"></div>
-            <div class="light yellow" id="a2"></div>
-            <div class="light green" id="a3"></div>
-        </div>
-    </div>
 
-    <!-- Светофор с кнопкой -->
-    <div>
-        <h3>С кнопкой</h3>
-        <div class="traffic-light">
-            <div class="light red" id="m1"></div>
-            <div class="light yellow" id="m2"></div>
-            <div class="light green" id="m3"></div>
+    <nav class="sidebar" id="sidebar" aria-label="Основная навигация"></nav>
+
+    <main class="page">
+        <div>
+            <h3>Автоматический</h3>
+            <div class="traffic-light">
+                <div class="light red" id="a1"></div>
+                <div class="light yellow" id="a2"></div>
+                <div class="light green" id="a3"></div>
+            </div>
         </div>
-        <button onclick="start()">Запустить</button>
-    </div>
+
+        <div>
+            <h3>С кнопкой</h3>
+            <div class="traffic-light">
+                <div class="light red" id="m1"></div>
+                <div class="light yellow" id="m2"></div>
+                <div class="light green" id="m3"></div>
+            </div>
+            <button onclick="start()">Запустить</button>
+        </div>
+    </main>
 
     <script>
-        // Функция для переключения ламп
         function setLight(prefix, color) {
             document.getElementById(prefix + '1').className = 'light red' + (color === 'red' ? ' active' : '');
             document.getElementById(prefix + '2').className = 'light yellow' + (color === 'yellow' ? ' active' : '');
             document.getElementById(prefix + '3').className = 'light green' + (color === 'green' ? ' active' : '');
         }
 
-        // Автоматический светофор
         let autoStep = 0;
         function autoCycle() {
             const colors = ['red', 'green', 'yellow'];
@@ -73,7 +158,6 @@
         }
         autoCycle();
 
-        // Светофор с кнопкой
         function start() {
             let step = 0;
             const colors = ['red', 'green', 'yellow'];
@@ -86,6 +170,7 @@
             cycle();
         }
     </script>
+    
     <script src="menu.js"></script>
 </body>
 </html>

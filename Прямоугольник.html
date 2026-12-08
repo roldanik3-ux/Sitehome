@@ -1,70 +1,171 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <title>Навигация по картинке</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            margin: 0;
-            background-color: #f4f4f4;
-        }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Интерактивный прямоугольник</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    display: flex;
+    min-height: 100vh;
+    background: #f5f7fb;
+    color: #222;
+  }
 
-        /* Стили для самой картинки */
-        .nav-image {
-            width: 300px; /* Задаем размер прямоугольника */
-            height: auto; /* Высота подстроится автоматически */
-            border: 2px solid #333; /* Рамка вокруг всей картинки (опционально) */
-            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-            cursor: pointer; /* Курсор превращается в "руку" при наведении */
-        }
-    </style>
+  /* ===== Боковое меню ===== */
+  .sidebar {
+    width: 260px;
+    background: #4a76c4;
+    color: #fff;
+    padding: 24px 16px;
+    position: fixed;
+    height: 100vh;
+    overflow-y: auto;
+    box-shadow: 2px 0 12px rgba(0, 0, 0, 0.08);
+    z-index: 10;
+  }
+  .sidebar h2 {
+    color: #fff;
+    margin: 0 0 20px;
+    font-size: 1.2em;
+    font-weight: 600;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.25);
+    padding-bottom: 12px;
+  }
+  .sidebar a {
+    display: block;
+    padding: 12px 14px;
+    color: #fff;
+    text-decoration: none;
+    margin-bottom: 4px;
+    border-radius: 8px;
+    font-size: 0.95em;
+    transition: background 0.25s ease, transform 0.15s ease;
+  }
+  .sidebar a:hover,
+  .sidebar a:focus-visible {
+    background: rgba(255, 255, 255, 0.18);
+    transform: translateX(3px);
+    outline: none;
+  }
+  .sidebar a.active {
+    background: rgba(255, 255, 255, 0.28);
+    font-weight: 600;
+    transform: none;
+  }
+
+  /* ===== Основная область ===== */
+  .page {
+    margin-left: 260px;
+    padding: 40px 24px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  h1 {
+    color: #2d4f8c;
+    margin-top: 0;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+
+  /* Контейнер для SVG */
+  .shape-container {
+    width: 100%;
+    max-width: 800px; /* Максимальная ширина прямоугольника */
+    margin-bottom: 24px;
+  }
+
+  /* Стили для SVG секторов */
+  .shape-container svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    filter: drop-shadow(0px 4px 10px rgba(0,0,0,0.15));
+  }
+
+  .shape-container polygon {
+    stroke: #000;
+    stroke-width: 4;
+    stroke-linejoin: round;
+    transition: opacity 0.3s ease, filter 0.3s ease;
+    cursor: pointer;
+  }
+
+  /* Подсветка при наведении */
+  .shape-container polygon:hover {
+    opacity: 0.85;
+    filter: brightness(1.1);
+  }
+
+  /* ===== Адаптивность ===== */
+  @media (max-width: 768px) {
+    body { flex-direction: column; }
+    .sidebar {
+      position: static;
+      width: 100%;
+      height: auto;
+      padding: 16px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+    .sidebar h2 { display: none; }
+    .sidebar a {
+      display: inline-block;
+      margin: 2px 4px 2px 0;
+      padding: 8px 12px;
+      font-size: 0.88em;
+    }
+    .sidebar a:hover { transform: none; }
+    .page { margin-left: 0; padding: 24px 16px; }
+  }
+</style>
 </head>
 <body>
 
-    <!-- 
-      usemap="#navMap" связывает картинку с картой координат ниже 
-      src="rectangle.png" - замените на точное имя вашего файла с картинкой
-    -->
-    <img src="rectangle.png" alt="Меню навигации" class="nav-image" usemap="#navMap">
+  <nav class="sidebar" id="sidebar" aria-label="Основная навигация"></nav>
 
-    <!-- Карта невидимых кнопок -->
-    <map name="navMap">
+  <main class="page">
+    <h1>Выберите раздел</h1>
+    
+    <div class="shape-container">
+      <!-- Рисуем прямоугольник через SVG -->
+      <!-- viewBox="0 0 400 200" задает пропорции 2:1 -->
+      <svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
         
-        <!-- ВЕРХНИЙ ТРЕУГОЛЬНИК (Красный) -->
-        <!-- Координаты: Левый верхний угол -> Правый верхний угол -> Центр -->
-        <area shape="poly" coords="0,0 300,0 150,90" 
-              href="Игры которыми увлекаюсь.html" 
-              alt="Игры" title="Перейти к играм">
+        <!-- Зеленый сектор (Левый) -->
+        <a href="Svetofor.html">
+          <polygon points="0,0 200,100 0,200" fill="#009933" />
+        </a>
 
-        <!-- ПРАВЫЙ ТРЕУГОЛЬНИК (Синий/Фиолетовый) -->
-        <!-- Координаты: Правый верхний -> Правый нижний -> Центр -->
-        <area shape="poly" coords="300,0 300,180 150,90" 
-              href="Svetofor.html" 
-              alt="Светофор" title="Перейти к светофору">
+        <!-- Красный сектор (Верхний) -->
+        <a href="Игры которыми увлекаюсь.html">
+          <polygon points="0,0 400,0 200,100" fill="#E31E24" />
+        </a>
 
-        <!-- НИЖНИЙ ТРЕУГОЛЬНИК (Желтый) -->
-        <!-- Координаты: Правый нижний -> Левый нижний -> Центр -->
-        <area shape="poly" coords="300,180 0,180 150,90" 
-              href="Техническая литература.html" 
-              alt="Литература" title="Перейти к литературе">
+        <!-- Желтый сектор (Правый) -->
+        <a href="Спорт.html">
+          <polygon points="400,0 400,200 200,100" fill="#FFF200" />
+        </a>
 
-        <!-- ЛЕВЫЙ ТРЕУГОЛЬНИК (Голубой) -->
-        <!-- Координаты: Левый нижний -> Левый верхний -> Центр -->
-        <area shape="poly" coords="0,180 0,0 150,90" 
-              href="Спорт.html" 
-              alt="Спорт" title="Перейти к спорту">
+        <!-- Синий сектор (Нижний) -->
+        <a href="Техническая литература.html">
+          <polygon points="0,200 200,100 400,200" fill="#00AEEF" />
+        </a>
 
-    </map>
+      </svg>
+    </div>
 
+    <p style="color: #666; text-align: center;">
+      Нажмите на любой цветной сектор, чтобы перейти в соответствующий раздел.
+    </p>
+  </main>
+
+  <!-- Меню из menu.js -->
+  <script src="menu.js"></script>
 </body>
 </html>
-
-</MAP>
-  </body>
-    </HTML>     
-</head>

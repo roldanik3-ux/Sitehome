@@ -2,15 +2,95 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Видео и Аудио</title>
     <style>
+        * { box-sizing: border-box; }
+        
         body {
             font-family: Arial, sans-serif;
+            margin: 0;
+            line-height: 1.6;
+            display: flex;
+            background: #f5f5f5;
+            min-height: 100vh;
+        }
+
+        .game-section {
+            margin-bottom: 30px;
+        }
+        .game-image {
+            max-width: 300px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+        button {
+            padding: 10px 15px;
+            background: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+        button:hover {
+            background: #0056b3;
+        } 
+
+        .sidebar {
+            width: 260px;
+            background: #4a76c4;
+            color: white;
+            padding: 24px 16px;
+            position: fixed;
+            height: 100vh;
+            top: 0;
+            left: 0;
+            overflow-y: auto;
+            box-shadow: 2px 0 12px rgba(0, 0, 0, 0.08);
+            z-index: 10;
+        }
+        .sidebar h2 {
+            color: white;
+            margin: 0 0 20px;
+            font-size: 1.2em;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.25);
+            padding-bottom: 12px;
+        }
+        .sidebar a {
+            display: block;
+            padding: 12px 14px;
+            color: white;
+            text-decoration: none;
+            margin-bottom: 4px;
+            border-radius: 8px;
+            font-size: 0.95em;
+            transition: background 0.25s ease, transform 0.15s ease;
+        }
+        .sidebar a:hover,
+        .sidebar a:focus-visible {
+            background: rgba(255, 255, 255, 0.18);
+            transform: translateX(3px);
+            outline: none;
+        }
+        .sidebar a.active {
+            background: rgba(255, 255, 255, 0.28);
+            font-weight: 600;
+            transform: none;
+        }
+
+        .page {
+            margin-left: 260px;
+            flex: 1;
+            padding: 20px;
+        }
+
+        .content-inner {
             max-width: 800px;
             margin: 20px auto;
-            padding: 20px;
-            background: #f5f5f5;
+            width: 100%;
         }
+
         h2 { color: #333; }
         video, audio {
             width: 100%;
@@ -18,23 +98,57 @@
             border-radius: 8px;
         }
         video { background: #000; }
+
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+            }
+            .sidebar {
+                position: static;
+                width: 100%;
+                height: auto;
+                padding: 16px;
+            }
+            .sidebar h2 { display: none; }
+            .sidebar a {
+                display: inline-block;
+                margin: 2px 4px 2px 0;
+                padding: 8px 12px;
+                font-size: 0.88em;
+            }
+            .sidebar a:hover { transform: none; }
+            .page {
+                margin-left: 0;
+                padding: 10px;
+            }
+            .content-inner {
+                margin: 10px auto;
+            }
+        }
     </style>
 </head>
 <body>
 
-    <h2>Видео</h2>
-    <video controls poster="preview.jpg">
-        <source src="spiderman.mp4" type="video/mp4">
-        <source src="video.webm" type="video/webm">
-        Ваш браузер не поддерживает видео.
-    </video>
+    <nav class="sidebar" id="sidebar" aria-label="Основная навигация"></nav>
 
-    <h2>Аудио</h2>
-    <audio controls>
-        <source src="ENZRO_-_Ty_ne_bojjsya_nochi_81423717.mp3" type="audio/mpeg">
-        <source src="audio.ogg" type="audio/ogg">
-        Ваш браузер не поддерживает аудио.
-    </audio>
+    <main class="page">
+        <div class="content-inner">
+            <h2>Видео</h2>
+            <video controls poster="preview.jpg">
+                <source src="spiderman.mp4" type="video/mp4">
+                <source src="video.webm" type="video/webm">
+                Ваш браузер не поддерживает видео.
+            </video>
 
+            <h2>Аудио</h2>
+            <audio controls>
+                <source src="ENZRO_-_Ty_ne_bojjsya_nochi_81423717.mp3" type="audio/mpeg">
+                <source src="audio.ogg" type="audio/ogg">
+                Ваш браузер не поддерживает аудио.
+            </audio>
+        </div>
+    </main>
+
+    <script src="menu.js"></script>
 </body>
 </html>

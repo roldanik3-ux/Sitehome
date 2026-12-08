@@ -2,13 +2,17 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Мой любимый вид спорта</title>
     <link rel="icon" href="https://roldanik3-ux.github.io/Sitehome/favicon.png" type="image/png">
     <style>
+        * { box-sizing: border-box; }
+        
         body {
             font-family: Arial, sans-serif;
             margin: 20px;
             line-height: 1.6;
+            display: flex; /* Чтобы меню и контент стояли рядом */
         }
         .game-section {
             margin-bottom: 30px;
@@ -24,68 +28,153 @@
             color: white;
             border: none;
             cursor: pointer;
+            border-radius: 5px;
+            margin-bottom: 10px;
         }
         button:hover {
             background: #0056b3;
+        } /* Добавлена пропущенная скобка */
+
+        /* ===== Стили для бокового меню ===== */
+        .sidebar {
+            width: 260px;
+            background: #4a76c4;
+            color: white;
+            padding: 24px 16px;
+            position: fixed;
+            height: 100vh;
+            top: 0;
+            left: 0;
+            overflow-y: auto;
+            box-shadow: 2px 0 12px rgba(0, 0, 0, 0.08);
+            z-index: 10;
+        }
+        .sidebar h2 {
+            color: white;
+            margin: 0 0 20px;
+            font-size: 1.2em;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.25);
+            padding-bottom: 12px;
+        }
+        .sidebar a {
+            display: block;
+            padding: 12px 14px;
+            color: white;
+            text-decoration: none;
+            margin-bottom: 4px;
+            border-radius: 8px;
+            font-size: 0.95em;
+            transition: background 0.25s ease, transform 0.15s ease;
+        }
+        .sidebar a:hover,
+        .sidebar a:focus-visible {
+            background: rgba(255, 255, 255, 0.18);
+            transform: translateX(3px);
+            outline: none;
+        }
+        .sidebar a.active {
+            background: rgba(255, 255, 255, 0.28);
+            font-weight: 600;
+            transform: none;
+        }
+
+        /* ===== Обертка для контента ===== */
+        .page {
+            margin-left: 280px; /* 260px меню + 20px отступ */
+            flex: 1;
+            max-width: 900px;
+        }
+
+        /* ===== Адаптивность для телефонов ===== */
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+                margin: 0;
+            }
+            .sidebar {
+                position: static;
+                width: 100%;
+                height: auto;
+                padding: 16px;
+            }
+            .sidebar h2 { display: none; }
+            .sidebar a {
+                display: inline-block;
+                margin: 2px 4px 2px 0;
+                padding: 8px 12px;
+                font-size: 0.88em;
+            }
+            .sidebar a:hover { transform: none; }
+            .page {
+                margin-left: 0;
+                padding: 20px;
+            }
+        }
     </style>
 </head>
 <body>
-   <section>
-    <h2>Спорт: лёгкая атлетика</h2>
-    <p>Лёгкая атлетика — один из древнейших и самых массовых видов спорта. Она включает в себя бег, прыжки, метания и многоборья. Я увлекаюсь лёгкой атлетикой, потому что это основа физического развития и отличная нагрузка на весь организм.</p>
 
-    <h3>Основные дисциплины</h3>
-    <table border="1" cellpadding="8" cellspacing="0" align="center">
-        <caption><b>Виды лёгкой атлетики</b></caption>
-        <tr align="center">
-            <th>Группа</th>
-            <th>Дисциплины</th>
-        </tr>
-        <tr>
-            <td>Беговые виды</td>
-            <td>Спринт (100 м, 200 м, 400 м), бег на средние и длинные дистанции, эстафеты, бег с барьерами</td>
-        </tr>
-        <tr>
-            <td>Прыжки</td>
-            <td>Прыжки в длину, прыжки в высоту, тройной прыжок, прыжки с шестом</td>
-        </tr>
-        <tr>
-            <td>Метания</td>
-            <td>Толкание ядра, метание копья, метание диска, метание молота</td>
-        </tr>
-        <tr>
-            <td>Многоборья</td>
-            <td>Десятиборье (мужчины), семиборье (женщины)</td>
-        </tr>
-    </table>
+    <!-- Меню вставит menu.js -->
+    <nav class="sidebar" id="sidebar" aria-label="Основная навигация"></nav>
 
-    <h3>Беговые виды</h3>
-    <p>Бег — самое доступное упражнение. Спринтерские дистанции развивают скорость и взрывную силу, а бег на длинные дистанции — выносливость и характер.</p>
-    <img src="6363ae85718be.jpg" alt="Бег на стадионе" width="400" border="2">
+    <!-- Основной контент -->
+    <main class="page">
+        <section>
+            <h2>Спорт: лёгкая атлетика</h2>
+            <p>Лёгкая атлетика — один из древнейших и самых массовых видов спорта. Она включает в себя бег, прыжки, метания и многоборья. Я увлекаюсь лёгкой атлетикой, потому что это основа физического развития и отличная нагрузка на весь организм.</p>
 
-    <h3>Прыжки</h3>
-    <p>Прыжки в длину и в высоту требуют координации, гибкости и силы ног. Техника прыжка складывается из разбега, отталкивания, полёта и приземления.</p>
-    <img src="otxjtvxg60zcphpt241rtwcoqb5j4fg4.jpg" alt="Прыжки в длину" width="400" border="2">
+            <h3>Основные дисциплины</h3>
+            <table border="1" cellpadding="8" cellspacing="0" align="center">
+                <caption><b>Виды лёгкой атлетики</b></caption>
+                <tr align="center">
+                    <th>Группа</th>
+                    <th>Дисциплины</th>
+                </tr>
+                <tr>
+                    <td>Беговые виды</td>
+                    <td>Спринт (100 м, 200 м, 400 м), бег на средние и длинные дистанции, эстафеты, бег с барьерами</td>
+                </tr>
+                <tr>
+                    <td>Прыжки</td>
+                    <td>Прыжки в длину, прыжки в высоту, тройной прыжок, прыжки с шестом</td>
+                </tr>
+                <tr>
+                    <td>Метания</td>
+                    <td>Толкание ядра, метание копья, метание диска, метание молота</td>
+                </tr>
+                <tr>
+                    <td>Многоборья</td>
+                    <td>Десятиборье (мужчины), семиборье (женщины)</td>
+                </tr>
+            </table>
 
-    <h3>Эстафеты</h3>
-    <p>Эстафетный бег — командный вид, где важно не только быстро бежать, но и грамотно передать палочку партнёру. Четыре бегуна, четыре этапа, одна цель — финишировать первыми.</p>
-    <img src="a10de8f8f872c7d0ed8c60df3f211dba.jpg" alt="Эстафетный бег" width="400" border="2">
+            <h3>Беговые виды</h3>
+            <p>Бег — самое доступное упражнение. Спринтерские дистанции развивают скорость и взрывную силу, а бег на длинные дистанции — выносливость и характер.</p>
+            <img src="6363ae85718be.jpg" alt="Бег на стадионе" width="400" border="2">
 
-    <h3>Чем полезна лёгкая атлетика</h3>
-    <ul type="circle">
-        <li>Развивает выносливость, скорость и силу</li>
-        <li>Укрепляет сердечно-сосудистую систему</li>
-        <li>Улучшает координацию и гибкость</li>
-        <li>Доступна в любом возрасте — достаточно кроссовок и дорожки</li>
-        <li>Учит дисциплине и целеустремлённости</li>
-    </ul>
+            <h3>Прыжки</h3>
+            <p>Прыжки в длину и в высоту требуют координации, гибкости и силы ног. Техника прыжка складывается из разбега, отталкивания, полёта и приземления.</p>
+            <img src="otxjtvxg60zcphpt241rtwcoqb5j4fg4.jpg" alt="Прыжки в длину" width="400" border="2">
 
-    <hr noshade size="2">
-    <p>«В спорте, как и в программировании, главное — регулярность тренировок и постепенное усложнение задач».</p>
-</section>
-    <button onclick="document.location='index.html'">На главную</button>
-    <button onclick="document.location='Игры которыми увлекаюсь.html'">Мои любимые игры</button>
-    <button onclick="document.location='Техническая литература.html'">Техническая литература</button>
-    <button onclick="document.location='Опрос.html'">Опрос</button>
+            <h3>Эстафеты</h3>
+            <p>Эстафетный бег — командный вид, где важно не только быстро бежать, но и грамотно передать палочку партнёру. Четыре бегуна, четыре этапа, одна цель — финишировать первыми.</p>
+            <img src="a10de8f8f872c7d0ed8c60df3f211dba.jpg" alt="Эстафетный бег" width="400" border="2">
+
+            <h3>Чем полезна лёгкая атлетика</h3>
+            <ul type="circle">
+                <li>Развивает выносливость, скорость и силу</li>
+                <li>Укрепляет сердечно-сосудистую систему</li>
+                <li>Улучшает координацию и гибкость</li>
+                <li>Доступна в любом возрасте — достаточно кроссовок и дорожки</li>
+                <li>Учит дисциплине и целеустремлённости</li>
+            </ul>
+
+            <hr noshade size="2">
+            <p>«В спорте, как и в программировании, главное — регулярность тренировок и постепенное усложнение задач».</p>
+        </section>
+    </main>
+
+    
+    <script src="menu.js"></script>
 </body>
 </html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест по информатике</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            display: flex;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* Стили меню */
+        .sidebar {
+            width: 260px;
+            background: #4a76c4;
+            color: white;
+            padding: 24px 16px;
+            position: fixed;
+            height: 100vh;
+            top: 0;
+            left: 0;
+            overflow-y: auto;
+            box-shadow: 2px 0 12px rgba(0, 0, 0, 0.08);
+            z-index: 10;
+        }
+        .sidebar h2 {
+            color: white;
+            margin: 0 0 20px;
+            font-size: 1.2em;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.25);
+            padding-bottom: 12px;
+        }
+        .sidebar a {
+            display: block;
+            padding: 12px 14px;
+            color: white;
+            text-decoration: none;
+            margin-bottom: 4px;
+            border-radius: 8px;
+            font-size: 0.95em;
+            transition: background 0.25s ease, transform 0.15s ease;
+        }
+        .sidebar a:hover, .sidebar a:focus-visible {
+            background: rgba(255, 255, 255, 0.18);
+            transform: translateX(3px);
+            outline: none;
+        }
+        .sidebar a.active {
+            background: rgba(255, 255, 255, 0.28);
+            font-weight: 600;
+            transform: none;
+        }
+
+        /* Контент */
+        .page {
+            margin-left: 260px;
+            flex: 1;
+            padding: 40px;
+            max-width: 800px;
+        }
+
+        /* Мобильная версия */
+        @media (max-width: 768px) {
+            body { flex-direction: column; }
+            .sidebar { position: static; width: 100%; height: auto; padding: 16px; }
+            .sidebar h2 { display: none; }
+            .sidebar a { display: inline-block; margin: 2px 4px 2px 0; padding: 8px 12px; font-size: 0.88em; }
+            .sidebar a:hover { transform: none; }
+            .page { margin-left: 0; padding: 20px; }
+        }
+        
+        /* Минимум стилей для формы */
+        .form-block { margin-bottom: 15px; }
+        input[type="text"] { padding: 5px; width: 100%; max-width: 300px; }
+        button { padding: 8px 15px; cursor: pointer; margin-top: 15px; }
+        #result { font-weight: bold; color: #333; margin-top: 15px; }
+    </style>
+</head>
+<body>
+
+    <nav class="sidebar" id="sidebar" aria-label="Основная навигация"></nav>
+
+    <main class="page">
+        <h2>Тест: Информатика и информация</h2>
+        
+        <form id="testForm">
+            <div class="form-block">
+                <b>1. Минимальная единица измерения информации:</b><br>
+                <input type="text" id="q1" placeholder="Введите ответ">
+            </div>
+
+            <div class="form-block">
+                <b>2. Как расшифровывается аббревиатура ПК?</b><br>
+                <input type="radio" name="q2" value="wrong1"> Программный Комплекс<br>
+                <input type="radio" name="q2" value="correct"> Персональный Компьютер<br>
+                <input type="radio" name="q2" value="wrong2"> Персональный Калькулятор
+            </div>
+
+            <div class="form-block">
+                <b>3. Какие из перечисленных устройств являются устройствами ввода?</b><br>
+                <input type="checkbox" name="q3" value="correct1"> Клавиатура<br>
+                <input type="checkbox" name="q3" value="wrong1"> Монитор<br>
+                <input type="checkbox" name="q3" value="correct2"> Мышь<br>
+                <input type="checkbox" name="q3" value="wrong2"> Принтер
+            </div>
+
+            <button type="button" onclick="checkAnswers()">Проверить результаты</button>
+        </form>
+
+        <h3 id="result"></h3>
+    </main>
+
+    <script>
+        function checkAnswers() {
+            let score = 0;
+
+            let q1 = document.getElementById('q1').value.trim().toLowerCase();
+            if (q1 === 'бит' || q1 === 'bit') score++;
+
+            let q2 = document.querySelector('input[name="q2"]:checked');
+            if (q2 && q2.value === 'correct') score++;
+
+            let q3_1 = document.querySelector('input[name="q3"][value="correct1"]').checked;
+            let q3_2 = document.querySelector('input[name="q3"][value="correct2"]').checked;
+            let q3_w1 = document.querySelector('input[name="q3"][value="wrong1"]').checked;
+            let q3_w2 = document.querySelector('input[name="q3"][value="wrong2"]').checked;
+
+            if (q3_1 && q3_2 && !q3_w1 && !q3_w2) score++;
+
+            let res = document.getElementById('result');
+            res.innerHTML = "Ваш результат: " + score + " из 3.<br>";
+            
+            if (score === 3) res.innerHTML += "Оценка: 5 (Отлично)";
+            else if (score === 2) res.innerHTML += "Оценка: 4 (Хорошо)";
+            else if (score === 1) res.innerHTML += "Оценка: 3 (Удовлетворительно)";
+            else res.innerHTML += "Оценка: 2 (Попробуйте еще раз)";
+        }
+    </script>
+
+    <script src="menu.js"></script>
+</body>
+</html>

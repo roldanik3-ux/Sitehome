@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Слайд-шоу</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            display: flex;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* Стили меню */
+        .sidebar {
+            width: 260px;
+            background: #4a76c4;
+            color: white;
+            padding: 24px 16px;
+            position: fixed;
+            height: 100vh;
+            top: 0;
+            left: 0;
+            overflow-y: auto;
+            box-shadow: 2px 0 12px rgba(0, 0, 0, 0.08);
+            z-index: 10;
+        }
+        .sidebar h2 {
+            color: white;
+            margin: 0 0 20px;
+            font-size: 1.2em;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.25);
+            padding-bottom: 12px;
+        }
+        .sidebar a {
+            display: block;
+            padding: 12px 14px;
+            color: white;
+            text-decoration: none;
+            margin-bottom: 4px;
+            border-radius: 8px;
+            font-size: 0.95em;
+            transition: background 0.25s ease, transform 0.15s ease;
+        }
+        .sidebar a:hover, .sidebar a:focus-visible {
+            background: rgba(255, 255, 255, 0.18);
+            transform: translateX(3px);
+            outline: none;
+        }
+        .sidebar a.active {
+            background: rgba(255, 255, 255, 0.28);
+            font-weight: 600;
+            transform: none;
+        }
+
+        /* Контент */
+        .page {
+            margin-left: 260px;
+            flex: 1;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Мобильная версия */
+        @media (max-width: 768px) {
+            body { flex-direction: column; }
+            .sidebar { position: static; width: 100%; height: auto; padding: 16px; }
+            .sidebar h2 { display: none; }
+            .sidebar a { display: inline-block; margin: 2px 4px 2px 0; padding: 8px 12px; font-size: 0.88em; }
+            .sidebar a:hover { transform: none; }
+            .page { margin-left: 0; padding: 20px; }
+        }
+
+        #slide {
+            max-width: 100%;
+            height: auto;
+            border: 2px solid #ccc;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            margin-top: 20px;
+            min-height: 200px; 
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="sidebar" id="sidebar" aria-label="Основная навигация"></nav>
+
+    <main class="page">
+        <h2>Автоматическое слайд-шоу</h2>
+        
+        <!-- Первая картинка -->
+        <img id="slide" src="kartinka1.jpg" alt="Слайд">
+    </main>
+
+    <script>
+        // ИСПРАВЛЕНО: теперь расширение .jpg, как на вашем скриншоте
+        const images = [
+            "kartinka1.jpg",
+            "kartinka2.jpg",
+            "kartinka3.jpg"
+        ];
+
+        let currentIndex = 0;
+        const slideImage = document.getElementById("slide");
+
+        function changeSlide() {
+            currentIndex++;
+            if (currentIndex >= images.length) {
+                currentIndex = 0;
+            }
+            slideImage.src = images[currentIndex];
+        }
+
+        setInterval(changeSlide, 2000);
+    </script>
+
+    <script src="menu.js"></script>
+</body>
+</html>
