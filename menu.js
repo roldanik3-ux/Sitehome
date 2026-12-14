@@ -14,6 +14,7 @@ const menuItems = [
     { href: "26bilet.html",                 label: "🖼️ Слайд-шоу (Билет 26)" },
      { href: "Карта.html",                 label: "🖼️ Карта" },
      { href: "Bilet18.html",                 label: "📝 Форма (Билет 18)" },
+    { href: "Таблицы.html",                 label: "Таблицы" },
 ];
 
 document.addEventListener("DOMContentLoaded", () => {
