@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <title>Таблицы без стилей</title>
     <style>
-        /* Стили только для меню, таблиц не касаются */
+        /* Простое меню */
         .sidebar {
             background: #4a76c4;
             padding: 10px 16px;
@@ -19,18 +19,20 @@
             margin-right: 18px;
             font-size: 15px;
         }
-        .sidebar a:hover {
-            text-decoration: underline;
-        }
+        .sidebar a:hover,
         .sidebar a.active {
-            font-weight: bold;
             text-decoration: underline;
+            font-weight: bold;
+        }
+
+        /* Возвращает таблицам нормальную высоту строк */
+        table td {
+            height: 28px;
         }
     </style>
 </head>
 <body>
 
-    <!-- Сюда menu.js вставит ссылки -->
     <nav class="sidebar" id="sidebar"></nav>
 
     <p>1.</p>
