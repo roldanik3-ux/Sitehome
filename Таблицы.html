@@ -1,206 +1,236 @@
 <!DOCTYPE html>
-<html>
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>Таблицы без стилей</title>
-</head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Таблицы</title>
     <style>
         /* Базовый сброс и шрифт */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-body {
-    font-family: 'Segoe UI', Arial, sans-serif;
-    display: flex;
-    min-height: 100vh;
-    background: #f5f7fb;
-    color: #222;
-}
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            display: flex;
+            min-height: 100vh;
+            background: #f5f7fb;
+            color: #222;
+        }
 
-/* Боковое меню */
-.sidebar {
-    width: 260px;
-    background: #4a76c4;
-    color: white;
-    padding: 24px 16px;
-    position: fixed;
-    height: 100vh;
-    overflow-y: auto;
-    box-shadow: 2px 0 12px rgba(0, 0, 0, 0.08);
-    z-index: 10;
-}
+        /* Боковое меню */
+        .sidebar {
+            width: 260px;
+            background: #4a76c4;
+            color: white;
+            padding: 24px 16px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            overflow-y: auto;
+            box-shadow: 2px 0 12px rgba(0, 0, 0, 0.08);
+            z-index: 10;
+        }
 
-.sidebar h2 {
-    color: white;
-    margin-bottom: 20px;
-    font-size: 1.2em;
-    font-weight: 600;
-    letter-spacing: 0.5px;
-    border-bottom: 2px solid rgba(255, 255, 255, 0.25);
-    padding-bottom: 12px;
-}
+        .sidebar h2 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 1.2em;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.25);
+            padding-bottom: 12px;
+        }
 
-.sidebar a {
-    display: block;
-    padding: 12px 14px;
-    color: white;
-    text-decoration: none;
-    margin-bottom: 4px;
-    border-radius: 8px;
-    font-size: 0.95em;
-    transition: background 0.25s ease, transform 0.15s ease;
-}
+        .sidebar a {
+            display: block;
+            padding: 12px 14px;
+            color: white;
+            text-decoration: none;
+            margin-bottom: 4px;
+            border-radius: 8px;
+            font-size: 0.95em;
+            transition: background 0.25s ease, transform 0.15s ease;
+        }
 
-.sidebar a:hover,
-.sidebar a:focus-visible {
-    background: rgba(255, 255, 255, 0.18);
-    transform: translateX(3px);
-    outline: none;
-}
+        .sidebar a:hover,
+        .sidebar a:focus-visible {
+            background: rgba(255, 255, 255, 0.18);
+            transform: translateX(3px);
+            outline: none;
+        }
 
-/* Активный пункт — текущая страница */
-.sidebar a.active {
-    background: rgba(255, 255, 255, 0.28);
-    font-weight: 600;
-    transform: none;
-}
+        .sidebar a.active {
+            background: rgba(255, 255, 255, 0.28);
+            font-weight: 600;
+            transform: none;
+        }
 
-/* Адаптивность меню на мобильных */
-@media (max-width: 768px) {
-    body {
-        flex-direction: column;
-    }
+        /* Основной контент — отступ от фиксированного меню */
+        .content {
+            margin-left: 260px;
+            padding: 40px 32px;
+            flex: 1;
+            max-width: 860px;
+        }
 
-    .sidebar {
-        position: static;
-        width: 100%;
-        height: auto;
-        padding: 16px;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-    }
+        .content p {
+            line-height: 1.7;
+            margin-bottom: 12px;
+        }
 
-    .sidebar h2 {
-        display: none;
-    }
+        /* Адаптивность меню на мобильных */
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+            }
 
-    .sidebar a {
-        display: inline-block;
-        margin: 2px 4px 2px 0;
-        padding: 8px 12px;
-        font-size: 0.88em;
-    }
+            .sidebar {
+                position: static;
+                width: 100%;
+                height: auto;
+                padding: 16px;
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            }
 
-    .sidebar a:hover {
-        transform: none;
-    }
-}
+            .sidebar h2 {
+                display: none;
+            }
+
+            .sidebar a {
+                display: inline-block;
+                margin: 2px 4px 2px 0;
+                padding: 8px 12px;
+                font-size: 0.88em;
+            }
+
+            .sidebar a:hover {
+                transform: none;
+            }
+
+            .content {
+                margin-left: 0;
+                padding: 24px 18px;
+            }
+        }
     </style>
+</head>
 <body>
 
-    <p>1.</p>
-    <table border="1" cellspacing="0" cellpadding="8" width="450">
-        <tr>
-            <td> </td><td> </td><td> </td><td> </td><td> </td>
-        </tr>
-        <tr>
-            <td> </td><td> </td><td> </td><td> </td><td> </td>
-        </tr>
-        <tr>
-            <td> </td><td> </td><td> </td><td> </td><td> </td>
-        </tr>
-        <tr>
-            <td> </td><td> </td><td> </td><td> </td><td> </td>
-        </tr>
-    </table>
+    <!-- Контейнер: сюда menu.js вставит ссылки -->
+    <nav class="sidebar" id="sidebar" aria-label="Основная навигация"></nav>
 
-    <br><br>
+    <!-- Контент страницы -->
+    <main class="content">
 
-    <p>2.</p>
-    <table border="1" cellspacing="0" cellpadding="8" width="500">
-        <tr>
-            <td colspan="5"> </td>
-        </tr>
-        <tr>
-            <td rowspan="2" width="100"> </td>
-            <td width="100"> </td>
-            <td rowspan="2" width="100"> </td>
-            <td width="100"> </td>
-            <td width="100"> </td>
-        </tr>
-        <tr>
-            <td rowspan="2"> </td>
-            <td rowspan="2"> </td>
-            <td> </td>
-        </tr>
-        <tr>
-            <td> </td>
-            <td> </td>
-            <td> </td>
-        </tr>
-    </table>
+        <p>1.</p>
+        <table border="1" cellspacing="0" cellpadding="8" width="450">
+            <tr>
+                <td> </td><td> </td><td> </td><td> </td><td> </td>
+            </tr>
+            <tr>
+                <td> </td><td> </td><td> </td><td> </td><td> </td>
+            </tr>
+            <tr>
+                <td> </td><td> </td><td> </td><td> </td><td> </td>
+            </tr>
+            <tr>
+                <td> </td><td> </td><td> </td><td> </td><td> </td>
+            </tr>
+        </table>
 
-    <br><br>
+        <br><br>
 
-    <p>3.</p>
-    <table border="1" cellspacing="0" cellpadding="10" width="240">
-        <tr>
-            <td colspan="6"> </td>
-        </tr>
-        <tr>
-            <td rowspan="4" width="30"> </td>
-            <td colspan="4"> </td>
-            <td rowspan="4" width="30"> </td>
-        </tr>
-        <tr>
-            <td rowspan="2" width="30"> </td>
-            <td> </td>
-            <td> </td>
-            <td rowspan="2" width="30"> </td>
-        </tr>
-        <tr>
-            <td> </td>
-            <td> </td>
-        </tr>
-        <tr>
-            <td colspan="4"> </td>
-        </tr>
-        <tr>
-            <td colspan="6"> </td>
-        </tr>
-    </table>
+        <p>2.</p>
+        <table border="1" cellspacing="0" cellpadding="8" width="500">
+            <tr>
+                <td colspan="5"> </td>
+            </tr>
+            <tr>
+                <td rowspan="2" width="100"> </td>
+                <td width="100"> </td>
+                <td rowspan="2" width="100"> </td>
+                <td width="100"> </td>
+                <td width="100"> </td>
+            </tr>
+            <tr>
+                <td rowspan="2"> </td>
+                <td rowspan="2"> </td>
+                <td> </td>
+            </tr>
+            <tr>
+                <td> </td>
+                <td> </td>
+                <td> </td>
+            </tr>
+        </table>
 
-    <br><br>
+        <br><br>
 
-    <p>4.</p>
-    <table border="1" cellspacing="0" cellpadding="10" width="240">
-        <tr>
-            <td colspan="6" bgcolor="#00ffff"> </td>
-        </tr>
-        <tr>
-            <td rowspan="4" bgcolor="#f5f5dc"> </td>
-            <td colspan="4" bgcolor="#00ffff"> </td>
-            <td rowspan="4" bgcolor="#f5f5dc"> </td>
-        </tr>
-        <tr>
-            <td rowspan="2" bgcolor="#f5f5dc"> </td>
-            <td bgcolor="#ff0000"> </td>
-            <td bgcolor="#0000ff"> </td>
-            <td rowspan="2" bgcolor="#f5f5dc"> </td>
-        </tr>
-        <tr>
-            <td bgcolor="#008000"> </td>
-            <td bgcolor="#ffff00"> </td>
-        </tr>
-        <tr>
-            <td colspan="4" bgcolor="#00ffff"> </td>
-        </tr>
-        <tr>
-            <td colspan="6" bgcolor="#00ffff"> </td>
-        </tr>
-    </table>
- <script src="menu.js"></script>
+        <p>3.</p>
+        <table border="1" cellspacing="0" cellpadding="10" width="240">
+            <tr>
+                <td colspan="6"> </td>
+            </tr>
+            <tr>
+                <td rowspan="4" width="30"> </td>
+                <td colspan="4"> </td>
+                <td rowspan="4" width="30"> </td>
+            </tr>
+            <tr>
+                <td rowspan="2" width="30"> </td>
+                <td> </td>
+                <td> </td>
+                <td rowspan="2" width="30"> </td>
+            </tr>
+            <tr>
+                <td> </td>
+                <td> </td>
+            </tr>
+            <tr>
+                <td colspan="4"> </td>
+            </tr>
+            <tr>
+                <td colspan="6"> </td>
+            </tr>
+        </table>
+
+        <br><br>
+
+        <p>4.</p>
+        <table border="1" cellspacing="0" cellpadding="10" width="240">
+            <tr>
+                <td colspan="6" bgcolor="#00ffff"> </td>
+            </tr>
+            <tr>
+                <td rowspan="4" bgcolor="#f5f5dc"> </td>
+                <td colspan="4" bgcolor="#00ffff"> </td>
+                <td rowspan="4" bgcolor="#f5f5dc"> </td>
+            </tr>
+            <tr>
+                <td rowspan="2" bgcolor="#f5f5dc"> </td>
+                <td bgcolor="#ff0000"> </td>
+                <td bgcolor="#0000ff"> </td>
+                <td rowspan="2" bgcolor="#f5f5dc"> </td>
+            </tr>
+            <tr>
+                <td bgcolor="#008000"> </td>
+                <td bgcolor="#ffff00"> </td>
+            </tr>
+            <tr>
+                <td colspan="4" bgcolor="#00ffff"> </td>
+            </tr>
+            <tr>
+                <td colspan="6" bgcolor="#00ffff"> </td>
+            </tr>
+        </table>
+
+    </main>
+
+    <!-- Подключение общего меню -->
+    <script src="menu.js"></script>
 </body>
 </html>
