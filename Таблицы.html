@@ -4,6 +4,55 @@
     <meta charset="UTF-8">
     <title>Таблицы без стилей</title>
 </head>
+    <style>
+         /* Боковое меню */
+        .sidebar {
+            width: 260px;
+            background: #4a76c4;
+            color: white;
+            padding: 24px 16px;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            box-shadow: 2px 0 12px rgba(0, 0, 0, 0.08);
+            z-index: 10;
+        }
+
+        .sidebar h2 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 1.2em;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.25);
+            padding-bottom: 12px;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 12px 14px;
+            color: white;
+            text-decoration: none;
+            margin-bottom: 4px;
+            border-radius: 8px;
+            font-size: 0.95em;
+            transition: background 0.25s ease, transform 0.15s ease;
+        }
+
+        .sidebar a:hover,
+        .sidebar a:focus-visible {
+            background: rgba(255, 255, 255, 0.18);
+            transform: translateX(3px);
+            outline: none;
+        }
+
+        /* Активный пункт — текущая страница */
+        .sidebar a.active {
+            background: rgba(255, 255, 255, 0.28);
+            font-weight: 600;
+            transform: none;
+        }
+    </style>
 <body>
 
     <p>1.</p>
