@@ -13,6 +13,7 @@ const menuItems = [
     { href: "25bilet.html",                 label: "📝 Тест (Билет 25)" },
     { href: "26bilet.html",                 label: "🖼️ Слайд-шоу (Билет 26)" },
      { href: "Карта.html",                 label: "🖼️ Карта" },
+     { href: "Bilet18.html",                 label: "📝 Форма (Билет 18)" },
 ];
 
 document.addEventListener("DOMContentLoaded", () => {
