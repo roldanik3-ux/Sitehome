@@ -13,6 +13,7 @@
 
         body {
             font-family: 'Segoe UI', Arial, sans-serif;
+            display: flex;
             min-height: 100vh;
             background: #f5f7fb;
             color: #222;
@@ -67,19 +68,24 @@
             transform: none;
         }
 
-        /* Основной контент — с отступом под фиксированное меню */
+        /* Основной контент: обёртка спасает таблицы от сплющивания во flex */
         .content {
             margin-left: 260px;
             padding: 40px 32px;
+            flex: 1;
             max-width: 860px;
         }
 
         .content p {
+            line-height: 1.7;
             margin-bottom: 10px;
-            line-height: 1.5;
         }
 
         @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+            }
+
             .sidebar {
                 position: static;
                 width: 100%;
@@ -99,6 +105,10 @@
                 font-size: 0.88em;
             }
 
+            .sidebar a:hover {
+                transform: none;
+            }
+
             .content {
                 margin-left: 0;
                 padding: 24px 18px;
@@ -108,10 +118,10 @@
 </head>
 <body>
 
-    <!-- Сюда menu.js вставит ссылки -->
+    <!-- Сюда menu.js вставит меню -->
     <nav class="sidebar" id="sidebar" aria-label="Основная навигация"></nav>
 
-    <!-- Обёртка обязательна, иначе таблицы станут колонками -->
+    <!-- Обёртка контента, чтобы flex не ломал таблицы -->
     <main class="content">
 
         <p>1.</p>
@@ -218,6 +228,7 @@
 
     </main>
 
+    <!-- Подключение меню -->
     <script src="menu.js"></script>
 </body>
 </html>
