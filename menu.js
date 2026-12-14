@@ -10,10 +10,9 @@ const menuItems = [
     { href: "Прямоугольник.html",           label: "📐 Прямоугольник" },
     { href: "6.1.Выбор картинки.html",      label: "🖼️ Выбор картинки" },
     { href: "VideoAndAudio.html",           label: "🎵 Видео и музыка 🎬" },
-    
-    // Билеты
     { href: "25bilet.html",                 label: "📝 Тест (Билет 25)" },
-    { href: "26bilet.html",                 label: "🖼️ Слайд-шоу (Билет 26)" }
+    { href: "26bilet.html",                 label: "🖼️ Слайд-шоу (Билет 26)" },
+     { href: "Карта.html",                 label: "🖼️ Карта" },
 ];
 
 document.addEventListener("DOMContentLoaded", () => {
