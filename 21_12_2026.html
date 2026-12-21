@@ -1,1 +1,28 @@
 <!DOCTYPE html>
+<html>
+  <head>
+    <style>
+      div {
+        transform: rotate(45deg);
+        display: inline-block;
+        margin: 20px;
+        vertical-align: middle;
+        border-radius: 15px;
+      }
+      div:hover { background: yellow ! important; }
+    </style>
+  </head>
+  <body>
+    <script>
+      function romb(color, size) {
+      const d = document.createElement('div');
+      d.style.background = color;
+      d.style.width = d.style.height = size + 'px';
+      document.body.appendChild(d);}
+      romb('green', 100)
+      romb('blue', 75)
+      romb('red', 35)
+    </script>
+  </body>
+</html>
+  
