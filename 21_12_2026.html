@@ -13,15 +13,15 @@
   </head>
   <body>
     <script>
-      function romb(color, size) {
+      function romb(color, size, hover) {
       const d = document.createElement('div');
       d.style.background = color;
       d.style.width = d.style.height = size + 'px';
         d.style.SetProperty('--h', hover);
       document.body.appendChild(d);}
-      romb('green', 100)
-      romb('blue', 75)
-      romb('red', 35)
+      romb('green', 100, 'yellow')
+      romb('blue', 75, 'purple')
+      romb('red', 35, 'orange')
     </script>
     <script src="menu.js"></script>
   </body>
