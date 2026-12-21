@@ -43,6 +43,7 @@
       d.style.background = color;
       d.style.width = d.style.height = size + 'px';
         d.style.setProperty('--h', hover);
+            d.onclick = () => d.style.width = d.style.height = parseInt(d.style.width + 20 + 'px';)
       document.body.appendChild(d);}
       romb('green', 100, 'yellow')
       romb('blue', 75, 'purple')
